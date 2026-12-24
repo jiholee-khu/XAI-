@@ -1,0 +1,23 @@
+responder,group,kind,r2,lo,hi
+listeners,all,full,0.29601,0.23267,0.33545
+listeners,pitch,alone,0.11097,0.09487,0.12563
+listeners,pitch,unique,0.00910,0.00347,0.01341
+listeners,loudness,alone,0.24118,0.22492,0.25704
+listeners,loudness,unique,0.01060,-0.00347,0.01894
+listeners,voice quality,alone,0.12491,0.10535,0.14187
+listeners,voice quality,unique,-0.00259,-0.00891,0.00127
+listeners,spectrum,alone,0.26568,0.22400,0.29498
+listeners,spectrum,unique,0.00994,-0.04357,0.03982
+listeners,timing,alone,0.06446,0.05079,0.07699
+listeners,timing,unique,0.00806,0.00483,0.01206
+egemaps,all,full,0.66134,0.56023,0.71806
+egemaps,pitch,alone,0.15323,0.13423,0.17038
+egemaps,pitch,unique,0.02874,0.01798,0.03648
+egemaps,loudness,alone,0.42918,0.41147,0.44642
+egemaps,loudness,unique,0.07537,0.06382,0.09029
+egemaps,voice quality,alone,0.20303,0.17737,0.22567
+egemaps,voice quality,unique,0.00260,-0.00531,0.00761
+egemaps,spectrum,alone,0.49419,0.38742,0.55595
+egemaps,spectrum,unique,0.10134,0.00482,0.15661
+egemaps,timing,alone,0.14002,0.12138,0.15673
+egemaps,timing,unique,0.03402,0.02981,0.03836

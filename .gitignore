@@ -1,1 +1,11 @@
-".ipynb_checkpoints/" 
+data/
+cache/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+*.pt
+.DS_Store

@@ -1,0 +1,13 @@
+dataset,model,condition,uar,lo,hi,drop,drop_lo,drop_hi,flip_rate
+crema5,egemaps,original,0.5362,0.5128,0.5597,0.0000,0.0000,0.0000,0.0000
+crema5,egemaps,pitch_psola_sham,0.5424,0.5203,0.5648,-0.0063,-0.0202,0.0073,0.1965
+crema5,egemaps,pitch_psola,0.4708,0.4495,0.4918,0.0654,0.0474,0.0832,0.3669
+crema5,egemaps,pitch_psola_level,0.4374,0.4178,0.4574,0.0988,0.0793,0.1186,0.4018
+crema5,egemaps,pitch_world_sham,0.4160,0.3985,0.4343,0.1202,0.0965,0.1442,0.4980
+crema5,egemaps,pitch_world,0.3896,0.3735,0.4057,0.1466,0.1241,0.1692,0.5351
+crema5,egemaps,energy_hilbert,0.3138,0.2970,0.3308,0.2224,0.2004,0.2436,0.6353
+crema5,egemaps,energy_hilbert_restored,0.3815,0.3648,0.3979,0.1547,0.1333,0.1772,0.5832
+crema5,egemaps,energy_smooth,0.4150,0.3924,0.4382,0.1212,0.0988,0.1440,0.4686
+crema5,egemaps,energy_smooth_gated,0.4392,0.4169,0.4617,0.0970,0.0759,0.1183,0.4161
+crema5,egemaps,energy_level,0.3785,0.3587,0.3985,0.1577,0.1351,0.1810,0.5193
+crema5,egemaps,energy_smooth_level,0.2970,0.2818,0.3125,0.2392,0.2166,0.2619,0.6765

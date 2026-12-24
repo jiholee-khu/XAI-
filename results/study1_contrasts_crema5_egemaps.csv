@@ -1,0 +1,8 @@
+dataset,model,contrast,diff,lo,hi,p
+crema5,egemaps,"pitch, side effect",-0.00625,-0.02017,0.00733,0.37596
+crema5,egemaps,"pitch, cue specific",0.07161,0.05507,0.08866,0.00020
+crema5,egemaps,"pitch (WORLD), side effect",0.12016,0.09655,0.14416,0.00020
+crema5,egemaps,"pitch (WORLD), cue specific",0.02645,0.01178,0.04151,0.00060
+crema5,egemaps,"energy, side effect",0.15472,0.13334,0.17715,0.00020
+crema5,egemaps,"energy, cue specific",0.06768,0.04897,0.08605,0.00020
+crema5,egemaps,"energy, hilbert excess",0.10120,0.08044,0.12164,0.00020
