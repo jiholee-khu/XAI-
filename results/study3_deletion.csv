@@ -1,0 +1,5 @@
+removed,abs_change,lo,hi,signed_change,p_vs_random
+most attended,0.09158,0.08765,0.09549,0.05618,0.00040
+least attended,0.02064,0.01977,0.02154,-0.00570,0.00040
+random,0.02494,0.02390,0.02597,0.00309,
+loudest,0.06493,0.06151,0.06860,0.01599,0.00040

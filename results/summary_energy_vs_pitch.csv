@@ -1,0 +1,25 @@
+dataset,model,kind,energy_minus_pitch,lo,hi,p,p_holm
+crema5,egemaps,total,0.15705,0.13537,0.17881,0.00020,0.00480
+crema5,egemaps,cue specific,-0.00392,-0.02930,0.02171,0.76272,1.00000
+crema5,egemaps,smooth mask,0.04960,0.02244,0.07619,0.00060,0.00600
+crema5,hubert,total,0.40991,0.38153,0.43856,0.00020,0.00480
+crema5,hubert,cue specific,0.06161,0.03038,0.09246,0.00020,0.00480
+crema5,hubert,smooth mask,0.34271,0.31284,0.37174,0.00020,0.00480
+crema5,wav2vec2,total,0.37282,0.34455,0.40074,0.00020,0.00480
+crema5,wav2vec2,cue specific,0.06602,0.03150,0.10005,0.00020,0.00480
+crema5,wav2vec2,smooth mask,0.28249,0.25384,0.31199,0.00020,0.00480
+crema5,wavlm,total,0.38936,0.36447,0.41429,0.00020,0.00480
+crema5,wavlm,cue specific,0.03370,-0.00220,0.07036,0.06719,0.53755
+crema5,wavlm,smooth mask,0.07094,0.04769,0.09501,0.00020,0.00480
+ravdess,egemaps,total,0.06597,0.03125,0.10503,0.00020,0.00480
+ravdess,egemaps,cue specific,-0.09288,-0.14583,-0.03993,0.00080,0.00720
+ravdess,egemaps,smooth mask,-0.10503,-0.14757,-0.05903,0.00040,0.00480
+ravdess,hubert,total,0.23958,0.20052,0.28472,0.00020,0.00480
+ravdess,hubert,cue specific,0.00000,-0.05729,0.05556,0.99790,1.00000
+ravdess,hubert,smooth mask,0.01215,-0.02778,0.05208,0.55214,1.00000
+ravdess,wav2vec2,total,0.28819,0.24479,0.33247,0.00020,0.00480
+ravdess,wav2vec2,cue specific,-0.04861,-0.10677,0.00955,0.09419,0.65933
+ravdess,wav2vec2,smooth mask,0.00868,-0.03733,0.05642,0.73953,1.00000
+ravdess,wavlm,total,0.25087,0.20313,0.29861,0.00020,0.00480
+ravdess,wavlm,cue specific,-0.02344,-0.08854,0.04080,0.47895,1.00000
+ravdess,wavlm,smooth mask,-0.02604,-0.07815,0.02951,0.33657,1.00000

@@ -21,3 +21,36 @@ egemaps,spectrum,alone,0.49419,0.38742,0.55595
 egemaps,spectrum,unique,0.10134,0.00482,0.15661
 egemaps,timing,alone,0.14002,0.12138,0.15673
 egemaps,timing,unique,0.03402,0.02981,0.03836
+wav2vec2,all,full,0.34072,0.32048,0.35900
+wav2vec2,pitch,alone,0.07977,0.06879,0.09002
+wav2vec2,pitch,unique,0.01130,0.00791,0.01430
+wav2vec2,loudness,alone,0.24006,0.22547,0.25554
+wav2vec2,loudness,unique,0.03259,0.02647,0.04048
+wav2vec2,voice quality,alone,0.11357,0.09893,0.12685
+wav2vec2,voice quality,unique,-0.00148,-0.00856,0.00262
+wav2vec2,spectrum,alone,0.27265,0.25162,0.29146
+wav2vec2,spectrum,unique,0.04736,0.03126,0.06120
+wav2vec2,timing,alone,0.08471,0.07266,0.09578
+wav2vec2,timing,unique,0.01094,0.00692,0.01435
+hubert,all,full,0.31644,0.29774,0.33401
+hubert,pitch,alone,0.07401,0.06318,0.08382
+hubert,pitch,unique,0.00735,0.00376,0.01063
+hubert,loudness,alone,0.22374,0.20960,0.23822
+hubert,loudness,unique,0.03113,0.02551,0.03860
+hubert,voice quality,alone,0.10463,0.09209,0.11629
+hubert,voice quality,unique,-0.00217,-0.00672,0.00080
+hubert,spectrum,alone,0.25607,0.23609,0.27444
+hubert,spectrum,unique,0.04245,0.02589,0.05642
+hubert,timing,alone,0.07983,0.06930,0.08933
+hubert,timing,unique,0.01278,0.00969,0.01571
+wavlm,all,full,0.30609,0.28862,0.32182
+wavlm,pitch,alone,0.07202,0.06217,0.08067
+wavlm,pitch,unique,0.01198,0.00795,0.01649
+wavlm,loudness,alone,0.21328,0.20042,0.22643
+wavlm,loudness,unique,0.03392,0.02697,0.04305
+wavlm,voice quality,alone,0.09770,0.08603,0.10832
+wavlm,voice quality,unique,0.00088,-0.00347,0.00546
+wavlm,spectrum,alone,0.24019,0.21867,0.25892
+wavlm,spectrum,unique,0.04583,0.03206,0.05748
+wavlm,timing,alone,0.07448,0.06472,0.08349
+wavlm,timing,unique,0.01054,0.00740,0.01343

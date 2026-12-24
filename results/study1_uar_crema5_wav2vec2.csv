@@ -1,0 +1,8 @@
+dataset,model,condition,uar,lo,hi,drop,drop_lo,drop_hi,flip_rate
+crema5,wav2vec2,original,0.7151,0.6913,0.7384,0.0000,0.0000,0.0000,0.0000
+crema5,wav2vec2,pitch_psola_sham,0.7070,0.6817,0.7316,0.0081,-0.0022,0.0187,0.0981
+crema5,wav2vec2,pitch_psola,0.5850,0.5580,0.6112,0.1300,0.1091,0.1515,0.2982
+crema5,wav2vec2,energy_hilbert,0.2122,0.2012,0.2232,0.5029,0.4770,0.5280,0.7826
+crema5,wav2vec2,energy_hilbert_restored,0.4002,0.3770,0.4233,0.3149,0.2859,0.3432,0.5817
+crema5,wav2vec2,energy_smooth,0.3106,0.2937,0.3275,0.4045,0.3773,0.4315,0.6654
+crema5,wav2vec2,energy_smooth_gated,0.3440,0.3220,0.3667,0.3710,0.3412,0.4002,0.6346

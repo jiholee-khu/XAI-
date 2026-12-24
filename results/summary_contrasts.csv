@@ -1,0 +1,51 @@
+dataset,model,contrast,diff,lo,hi,p,p_holm
+crema5,egemaps,"pitch, side effect",-0.00625,-0.02017,0.00733,0.37596,1.00000
+crema5,egemaps,"pitch, cue specific",0.07161,0.05507,0.08866,0.00020,0.01000
+crema5,egemaps,"pitch (WORLD), side effect",0.12016,0.09655,0.14416,0.00020,0.01000
+crema5,egemaps,"pitch (WORLD), cue specific",0.02645,0.01178,0.04151,0.00060,0.01000
+crema5,egemaps,"energy, side effect",0.15472,0.13334,0.17715,0.00020,0.01000
+crema5,egemaps,"energy, cue specific",0.06768,0.04897,0.08605,0.00020,0.01000
+crema5,egemaps,"energy, hilbert excess",0.10120,0.08044,0.12164,0.00020,0.01000
+crema5,hubert,"pitch, side effect",0.01066,0.00037,0.02090,0.04120,0.32960
+crema5,hubert,"pitch, cue specific",0.08928,0.06806,0.11067,0.00020,0.01000
+crema5,hubert,"energy, side effect",0.35895,0.33326,0.38400,0.00020,0.01000
+crema5,hubert,"energy, cue specific",0.15090,0.13289,0.16818,0.00020,0.01000
+crema5,hubert,"energy, hilbert excess",0.07785,0.06184,0.09451,0.00020,0.01000
+crema5,wav2vec2,"pitch, side effect",0.00808,-0.00220,0.01868,0.12599,0.88193
+crema5,wav2vec2,"pitch, cue specific",0.12197,0.10119,0.14331,0.00020,0.01000
+crema5,wav2vec2,"energy, side effect",0.31488,0.28591,0.34316,0.00020,0.01000
+crema5,wav2vec2,"energy, cue specific",0.18799,0.16596,0.20993,0.00020,0.01000
+crema5,wav2vec2,"energy, hilbert excess",0.09841,0.08207,0.11465,0.00020,0.01000
+crema5,wavlm,"pitch, side effect",0.00294,-0.00658,0.01249,0.53355,1.00000
+crema5,wavlm,"pitch, cue specific",0.14620,0.12546,0.16703,0.00020,0.01000
+crema5,wavlm,"energy, side effect",0.35860,0.32953,0.38755,0.00020,0.01000
+crema5,wavlm,"energy, cue specific",0.17990,0.15385,0.20586,0.00020,0.01000
+crema5,wavlm,"energy, hilbert excess",0.32136,0.30037,0.34214,0.00020,0.01000
+ravdess,egemaps,"pitch, side effect",-0.01215,-0.03299,0.00781,0.26597,1.00000
+ravdess,egemaps,"pitch, cue specific",0.18663,0.13628,0.23440,0.00020,0.01000
+ravdess,egemaps,"pitch (WORLD), side effect",0.01649,-0.02170,0.04601,0.34337,1.00000
+ravdess,egemaps,"pitch (WORLD), cue specific",0.07639,0.03819,0.11632,0.00040,0.01000
+ravdess,egemaps,"energy, side effect",0.14670,0.10156,0.19444,0.00020,0.01000
+ravdess,egemaps,"energy, cue specific",0.09375,0.07292,0.11372,0.00020,0.01000
+ravdess,egemaps,"energy, hilbert excess",0.15885,0.11372,0.20312,0.00020,0.01000
+ravdess,hubert,"pitch, side effect",0.00955,-0.00347,0.02083,0.15638,0.93828
+ravdess,hubert,"pitch, cue specific",0.13802,0.10417,0.17188,0.00020,0.01000
+ravdess,hubert,"pitch (WORLD), side effect",0.04774,0.01649,0.08073,0.00280,0.02800
+ravdess,hubert,"pitch (WORLD), cue specific",0.13021,0.10069,0.16146,0.00020,0.01000
+ravdess,hubert,"energy, side effect",0.24913,0.19705,0.30382,0.00020,0.01000
+ravdess,hubert,"energy, cue specific",0.13802,0.10069,0.17361,0.00020,0.01000
+ravdess,hubert,"energy, hilbert excess",0.23698,0.19184,0.28385,0.00020,0.01000
+ravdess,wav2vec2,"pitch, side effect",-0.00694,-0.01997,0.00694,0.33317,1.00000
+ravdess,wav2vec2,"pitch, cue specific",0.17622,0.12934,0.22396,0.00020,0.01000
+ravdess,wav2vec2,"pitch (WORLD), side effect",0.08247,0.05122,0.11372,0.00020,0.01000
+ravdess,wav2vec2,"pitch (WORLD), cue specific",0.15538,0.12240,0.18750,0.00020,0.01000
+ravdess,wav2vec2,"energy, side effect",0.32986,0.28559,0.37847,0.00020,0.01000
+ravdess,wav2vec2,"energy, cue specific",0.12760,0.08941,0.16495,0.00020,0.01000
+ravdess,wav2vec2,"energy, hilbert excess",0.27257,0.24306,0.30208,0.00020,0.01000
+ravdess,wavlm,"pitch, side effect",0.00868,0.00087,0.01649,0.03000,0.27000
+ravdess,wavlm,"pitch, cue specific",0.16146,0.10330,0.21875,0.00020,0.01000
+ravdess,wavlm,"pitch (WORLD), side effect",0.08767,0.06250,0.11285,0.00020,0.01000
+ravdess,wavlm,"pitch (WORLD), cue specific",0.24653,0.20833,0.28299,0.00020,0.01000
+ravdess,wavlm,"energy, side effect",0.28299,0.23611,0.32726,0.00020,0.01000
+ravdess,wavlm,"energy, cue specific",0.13802,0.10156,0.17448,0.00020,0.01000
+ravdess,wavlm,"energy, hilbert excess",0.28559,0.22917,0.33420,0.00020,0.01000

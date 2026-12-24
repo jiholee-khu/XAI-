@@ -1,0 +1,8 @@
+dataset,model,contrast,diff,lo,hi,p
+ravdess,hubert,"pitch, side effect",0.00955,-0.00347,0.02083,0.15638
+ravdess,hubert,"pitch, cue specific",0.13802,0.10417,0.17188,0.00020
+ravdess,hubert,"pitch (WORLD), side effect",0.04774,0.01649,0.08073,0.00280
+ravdess,hubert,"pitch (WORLD), cue specific",0.13021,0.10069,0.16146,0.00020
+ravdess,hubert,"energy, side effect",0.24913,0.19705,0.30382,0.00020
+ravdess,hubert,"energy, cue specific",0.13802,0.10069,0.17361,0.00020
+ravdess,hubert,"energy, hilbert excess",0.23698,0.19184,0.28385,0.00020

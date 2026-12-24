@@ -1,0 +1,8 @@
+dataset,model,contrast,diff,lo,hi,p
+ravdess,wav2vec2,"pitch, side effect",-0.00694,-0.01997,0.00694,0.33317
+ravdess,wav2vec2,"pitch, cue specific",0.17622,0.12934,0.22396,0.00020
+ravdess,wav2vec2,"pitch (WORLD), side effect",0.08247,0.05122,0.11372,0.00020
+ravdess,wav2vec2,"pitch (WORLD), cue specific",0.15538,0.12240,0.18750,0.00020
+ravdess,wav2vec2,"energy, side effect",0.32986,0.28559,0.37847,0.00020
+ravdess,wav2vec2,"energy, cue specific",0.12760,0.08941,0.16495,0.00020
+ravdess,wav2vec2,"energy, hilbert excess",0.27257,0.24306,0.30208,0.00020

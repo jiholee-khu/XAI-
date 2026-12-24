@@ -1,5 +1,6 @@
-data/
-cache/
+/data/
+/cache/
+report/report.html
 __pycache__/
 *.pyc
 .venv/

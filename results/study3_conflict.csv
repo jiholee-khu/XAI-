@@ -1,0 +1,11 @@
+measure,value,lo,hi
+original pairs: correct,0.6307,0.6057,0.6569
+same-label swap: correct,0.6542,0.6331,0.6760
+conflict: follows text,0.5208,0.4987,0.5442
+conflict: follows audio,0.2179,0.2075,0.2278
+conflict: follows neither,0.2613,0.2470,0.2753
+text share of followed,0.7050,0.6870,0.7236
+"text share, text says neutral",0.7872,0.7632,0.8099
+"text share, text says joy",0.7402,0.7064,0.7729
+"text share, text says sadness",0.5257,0.4665,0.5842
+"text share, text says anger",0.6585,0.6201,0.6939

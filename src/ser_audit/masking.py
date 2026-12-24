@@ -1,6 +1,6 @@
 """Study 1 analysis, shared by frozen probes and fine-tuned models.
 
-Contrasts were fixed before looking at results (UAR, speaker-clustered bootstrap):
+Contrasts (UAR, speaker-clustered bootstrap). Written after a small pilot with eGeMAPS on RAVDESS, before the full runs:
   side effect     original - control                same processing, cue left in place
   cue specific    control - mask                    the part that can be credited to the cue
   hilbert excess  energy_smooth - energy_hilbert    equal mask strength, different side effects

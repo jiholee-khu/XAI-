@@ -1,0 +1,8 @@
+dataset,model,contrast,diff,lo,hi,p
+ravdess,wavlm,"pitch, side effect",0.00868,0.00087,0.01649,0.03000
+ravdess,wavlm,"pitch, cue specific",0.16146,0.10330,0.21875,0.00020
+ravdess,wavlm,"pitch (WORLD), side effect",0.08767,0.06250,0.11285,0.00020
+ravdess,wavlm,"pitch (WORLD), cue specific",0.24653,0.20833,0.28299,0.00020
+ravdess,wavlm,"energy, side effect",0.28299,0.23611,0.32726,0.00020
+ravdess,wavlm,"energy, cue specific",0.13802,0.10156,0.17448,0.00020
+ravdess,wavlm,"energy, hilbert excess",0.28559,0.22917,0.33420,0.00020

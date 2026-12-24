@@ -1,0 +1,10 @@
+cue,attention,rho,lo,hi,p_vs_trained
+loudness,trained,0.18524,0.16097,0.20990,
+loudness,untrained,0.11131,0.10372,0.11892,0.00040
+loudness,shifted,-0.00810,-0.01414,-0.00238,0.00040
+pitch,trained,0.12554,0.11125,0.13970,
+pitch,untrained,-0.00849,-0.01559,-0.00165,0.00040
+pitch,shifted,-0.00763,-0.01563,-0.00007,0.00040
+pitch change,trained,0.03430,0.02201,0.04665,
+pitch change,untrained,-0.02291,-0.02956,-0.01641,0.00040
+pitch change,shifted,-0.00268,-0.01038,0.00503,0.00040

@@ -1,0 +1,6 @@
+dataset,model,contrast,diff,lo,hi,p
+crema5,wavlm,"pitch, side effect",0.00294,-0.00658,0.01249,0.53355
+crema5,wavlm,"pitch, cue specific",0.14620,0.12546,0.16703,0.00020
+crema5,wavlm,"energy, side effect",0.35860,0.32953,0.38755,0.00020
+crema5,wavlm,"energy, cue specific",0.17990,0.15385,0.20586,0.00020
+crema5,wavlm,"energy, hilbert excess",0.32136,0.30037,0.34214,0.00020

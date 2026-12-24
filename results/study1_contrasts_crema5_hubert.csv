@@ -1,0 +1,6 @@
+dataset,model,contrast,diff,lo,hi,p
+crema5,hubert,"pitch, side effect",0.01066,0.00037,0.02090,0.04120
+crema5,hubert,"pitch, cue specific",0.08928,0.06806,0.11067,0.00020
+crema5,hubert,"energy, side effect",0.35895,0.33326,0.38400,0.00020
+crema5,hubert,"energy, cue specific",0.15090,0.13289,0.16818,0.00020
+crema5,hubert,"energy, hilbert excess",0.07785,0.06184,0.09451,0.00020
