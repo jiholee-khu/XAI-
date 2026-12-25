@@ -20,6 +20,7 @@ The other models and H1 on RAVDESS are reported for context. Holm correction cov
 """
 import sys
 
+import numpy as np
 import pandas as pd
 
 from ser_audit.data import INDEX
@@ -38,6 +39,7 @@ for dataset in ("ravdess", "crema5"):
         if dataset == "ravdess":
             N = cross_validate({"original": load(dataset, model, "noisy"), "smooth": load(dataset, model, "noisy_energy_smooth")}, y, spk)
             P |= {"noisy": N["original"], "noisy_energy_smooth": N["smooth"]}
+        np.savez_compressed(f"results/noise_pred_{dataset}_{model}.npz", **{k: p.argmax(1).astype(np.int8) for k, p in P.items()})
         point, draws = bootstrap_uar(y, {k: p.argmax(1) for k, p in P.items()}, spk)
         base = lambda c: "noisy" if c.startswith("noisy") else "original"
         for c in P:

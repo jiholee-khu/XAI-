@@ -50,6 +50,15 @@ def verdict():
               [[n] + [cell(G[(G.dataset == d) & (G.kind == k)]) for d in DATA] for k, n in kinds.items()])
 
 
+def noise():
+    U = pd.read_csv(R / "noise_uar.csv").set_index(["dataset", "model", "condition"])["drop"]
+    T = pd.read_csv(R / "noise_tests.csv").set_index(["test", "dataset", "model"])
+    test = lambda *k: "{:+.3f}\u00a0[{:.3f},\u00a0{:.3f}]".format(*T.loc[k, ["diff", "lo", "hi"]]) + ("*" if T.loc[k, "p_holm"] < 0.05 else "")
+    return md(["", "Whole mask", "Pauses only", "Speech only", "H1: pauses minus speech", "H2: extra drop with added noise"],
+              [[f"{dn}, {mn}", *(f3(U[(d, m, c)]) for c in ("energy_smooth", "pauses_raised", "speech_flattened")),
+                test("H1", d, m), test("H2", d, m) if d == "ravdess" else ""] for d, dn in DATA.items() for m, mn in MODELS.items()])
+
+
 def study2():
     U = pd.read_csv(R / "study2_cue_use.csv").set_index(["responder", "group", "kind"])
     A = pd.read_csv(R / "study2_alignment.csv").set_index("responder")
@@ -70,7 +79,7 @@ def study3():
     return md(["How the modality is removed", "Audio importance", "Text importance"], [[n, v(a), v(t)] for n, a, t in ops])
 
 
-TABLES = {"study1": study1, "study1_short": study1_short, "verdict": verdict, "study2": study2, "study3": study3}
+TABLES = {"study1": study1, "study1_short": study1_short, "verdict": verdict, "noise": noise, "study2": study2, "study3": study3}
 for doc in (Path("README.md"), Path("report/report.md")):
     s = re.sub(r"(<!-- table:(\w+) -->\n).*?(<!-- /table -->)", lambda m: m[1] + "\n" + TABLES[m[2]]() + "\n\n" + m[3], doc.read_text(), flags=re.S)
     doc.write_text(s)

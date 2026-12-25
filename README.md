@@ -14,8 +14,9 @@ A common way to explain a speech emotion model is to mask an acoustic cue, such 
 
 1. **Most of the "energy" effect is a side effect.** With loudness restored, a Hilbert-envelope energy mask still causes 61% to 72% of its drop, across 2 corpora and 4 models. The pitch mask has almost no side effect.
 2. **Controls change the conclusion.** By total drops, energy beats pitch in 8 of 8 comparisons. With controls, energy is not reliably ahead for any model on RAVDESS. On CREMA-D it is ahead for two or four of the four models, depending on the control.
-3. **Listeners do not rely on pitch where models rely on loudness.** Over 7,441 clips with about 10 listeners each, loudness explains more of the listeners' votes than pitch does (R² 0.24 against 0.11). The models show the same order.
-4. **Modality importance has the same flaw.** In a text-audio model, removing the audio costs 0.03 or 0.23 UAR depending only on how it is removed.
+3. **Noise is only part of the reason the corpora differ.** Relative to speech, CREMA-D is 13 dB noisier, and the smooth energy mask amplifies that noise. Two predictions were committed before the test, and each held for only one of two models.
+4. **Listeners do not rely on pitch where models rely on loudness.** Over 7,441 clips with about 10 listeners each, loudness explains more of the listeners' votes than pitch does (R² 0.24 against 0.11). The models show the same order.
+5. **Modality importance has the same flaw.** In a text-audio model, removing the audio costs 0.03 or 0.23 UAR depending only on how it is removed.
 
 <!-- table:study1_short -->
 
@@ -50,7 +51,7 @@ A common way to explain a speech emotion model is to mask an acoustic cue, such 
 
 - The encoders are frozen. A fine-tuning script is included, but its results are not reported yet.
 - Neither energy mask is free of side effects, so the two energy estimates are best read as a range.
-- The two corpora disagree on finding 2, and this project does not explain why.
+- Most of the disagreement between the two corpora is still unexplained.
 - The listener analysis is correlational. Listeners heard only the original clips.
 
 ## Reproduce

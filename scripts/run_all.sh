@@ -16,6 +16,10 @@ for m in $encoders; do
   python scripts/extract.py ravdess $m $masks $world
   python scripts/extract.py crema5 $m $masks
 done
+for m in egemaps $encoders; do        # noise follow-up
+  python scripts/extract.py ravdess $m pauses_raised speech_flattened noisy noisy_energy_smooth
+  python scripts/extract.py crema5 $m pauses_raised speech_flattened
+done
 python scripts/meld_features.py
 
 # studies
@@ -24,6 +28,8 @@ for d in ravdess crema5; do
   for m in egemaps $encoders; do python scripts/study1_masking.py $d $m; done
 done
 python scripts/sensitivity.py
+python scripts/noise_check.py egemaps $encoders
+python scripts/noise_context.py
 python scripts/study2_humans.py egemaps $encoders
 python scripts/study3_conflict.py
 

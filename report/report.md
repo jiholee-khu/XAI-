@@ -4,7 +4,7 @@ Jiho Lee · December 2026
 
 ## Abstract
 
-Masking an acoustic cue and reading the accuracy drop as reliance on that cue is a common way to explain speech emotion recognition models. The drop also contains whatever damage the masking operation does to the rest of the signal. This report pairs each mask with a control that applies the same signal processing but leaves the cue in place. Across two corpora and four model families, 61% to 72% of the drop caused by a Hilbert-envelope energy mask remains when the loudness contour is put back. Judged by total drops, energy matters more than pitch in all eight comparisons. With controls, that advantage disappears on RAVDESS and shrinks on CREMA-D, where it remains for some models. The same problem appears one level up: in a text-audio fusion model, the estimated importance of audio ranges from 0.03 to 0.23 in unweighted average recall depending only on how the audio is removed. Listener data from CREMA-D do not support the idea that people rely on pitch where models rely on loudness. Masking results should be reported together with a cue-preserving control.
+Masking an acoustic cue and reading the accuracy drop as reliance on that cue is a common way to explain speech emotion recognition models. The drop also contains whatever damage the masking operation does to the rest of the signal. This report pairs each mask with a control that applies the same signal processing but leaves the cue in place. Across two corpora and four model families, 61% to 72% of the drop caused by a Hilbert-envelope energy mask remains when the loudness contour is put back. Judged by total drops, energy matters more than pitch in all eight comparisons. With controls, that advantage disappears on RAVDESS and shrinks on CREMA-D, where it remains for some models. A follow-up experiment with predictions stated in advance finds that background noise raised by the mask explains this difference between corpora only in part, and only for one model. The same problem appears one level up: in a text-audio fusion model, the estimated importance of audio ranges from 0.03 to 0.23 in unweighted average recall depending only on how the audio is removed. Listener data from CREMA-D do not support the idea that people rely on pitch where models rely on loudness. Masking results should be reported together with a cue-preserving control.
 
 ## 1. Introduction
 
@@ -45,7 +45,7 @@ The number of passes in the smooth mask was set by how much loudness variation i
 
 ### 2.4 Statistics
 
-The metric is unweighted average recall (UAR, chance 0.167). Intervals are 95% percentile intervals from 10,000 bootstrap draws that resample speakers. All conditions share the same draws, so differences are paired. The Study 1 contrasts were written after a small pilot (eGeMAPS on RAVDESS) and before the full runs. The pilot showed that the smooth mask was weaker than the Hilbert mask, which is why its strength is matched here. The study was not preregistered. Holm correction runs over all contrasts in Study 1, and analyses added later are labelled exploratory.
+The metric is unweighted average recall (UAR, chance 0.167). Intervals are 95% percentile intervals from 10,000 bootstrap draws that resample speakers. All conditions share the same draws, so differences are paired. The Study 1 contrasts were written after a small pilot (eGeMAPS on RAVDESS) and before the full runs. The pilot showed that the smooth mask was weaker than the Hilbert mask, which is why its strength is matched here. The study was not preregistered. Holm correction runs over all contrasts in Study 1, and analyses added later are labelled exploratory. For the follow-up in Section 3.2, the hypothesis, predictions and tests were committed to the repository before any model was run on the new conditions.
 
 ## 3. Results
 
@@ -94,7 +94,7 @@ The metric is unweighted average recall (UAR, chance 0.167). Intervals are 95% p
 
 **Table 2.** Number of models for which one cue is reliably more important than the other (Holm-adjusted p < 0.05). This comparison was added after the contrasts in Table 1 were seen and is exploratory.
 
-*The two controlled estimates do not always agree.* The smooth mask is a pure gain, so it involves no resynthesis to control for. On RAVDESS it gives about the same answer as the cue-specific part of the Hilbert mask (0.08 to 0.19 against 0.09 to 0.14). On CREMA-D it gives 0.40 for wav2vec 2.0 and 0.43 for HuBERT, two to three times the cue-specific part. Applying the gain once instead of three times, which amplifies pauses less, recovers only about 0.03. One possible reason is that flattening loudness also raises background noise: WavLM, which was pre-trained on speech mixed with noise, loses only 0.22. This was not tested.
+*The two controlled estimates do not always agree.* The smooth mask is a pure gain, so it involves no resynthesis to control for. On RAVDESS it gives about the same answer as the cue-specific part of the Hilbert mask (0.08 to 0.19 against 0.09 to 0.14). On CREMA-D it gives 0.40 for wav2vec 2.0 and 0.43 for HuBERT, two to three times the cue-specific part. Applying the gain once instead of three times, which amplifies pauses less, recovers only about 0.03. WavLM, which was pre-trained on speech mixed with noise, loses only 0.22. This suggested that background noise plays a part, which Section 3.2 tests.
 
 *Vocoder choice matters too.* WORLD resynthesis with the original pitch costs up to 0.120 UAR, against 0.012 or less for PSOLA. A pitch result from WORLD alone would be overstated. (WORLD was run for all models on RAVDESS and for eGeMAPS on CREMA-D.)
 
@@ -102,7 +102,37 @@ The metric is unweighted average recall (UAR, chance 0.167). Intervals are 95% p
 
 *Sensitivity.* On RAVDESS with eGeMAPS, varying the contour cutoff (8, 16, 32 Hz) and the classifier (logistic regression, RBF SVM) moves the side-effect share between 33% and 74%. It never reaches zero, but its exact size depends on these choices.
 
-### 3.2 Listeners do not rely on pitch more than models do
+### 3.2 Is it background noise? Only in part
+
+Flattening loudness lifts pauses to the level of speech, and any background noise with them. CREMA-D is the noisier corpus: its quietest frames lie 21 dB below speech level, against 35 dB on RAVDESS. This could explain why the smooth mask hurts wav2vec 2.0 and HuBERT so much more on CREMA-D. The hypothesis led to two predictions for these two models:
+
+- **H1.** On CREMA-D, raising the pauses alone, with speech untouched, costs more than flattening the speech alone, with pauses untouched.
+- **H2.** Adding noise with the level and spectral slope of CREMA-D pauses to RAVDESS makes the smooth mask more harmful there. The probe is trained on noisy clips in this case, as a CREMA-D probe is.
+
+<!-- table:noise -->
+
+|  | Whole mask | Pauses only | Speech only | H1: pauses minus speech | H2: extra drop with added noise |
+|:--|--:|--:|--:|--:|--:|
+| RAVDESS, eGeMAPS + LR | 0.082 | 0.034 | 0.043 | -0.010 [-0.044, 0.026] | -0.003 [-0.045, 0.041] |
+| RAVDESS, wav2vec 2.0 | 0.185 | 0.141 | 0.101 | +0.041 [0.008, 0.076] | -0.013 [-0.063, 0.037] |
+| RAVDESS, HuBERT | 0.150 | 0.093 | 0.075 | +0.017 [-0.015, 0.050] | +0.081 [0.039, 0.121]* |
+| RAVDESS, WavLM | 0.135 | 0.098 | 0.088 | +0.010 [-0.016, 0.036] | +0.018 [-0.010, 0.045] |
+| CREMA-D, eGeMAPS + LR | 0.121 | 0.101 | 0.079 | +0.022 [0.002, 0.044] |  |
+| CREMA-D, wav2vec 2.0 | 0.405 | 0.281 | 0.219 | +0.062 [0.036, 0.089]* |  |
+| CREMA-D, HuBERT | 0.432 | 0.288 | 0.268 | +0.020 [-0.003, 0.044] |  |
+| CREMA-D, WavLM | 0.217 | 0.166 | 0.140 | +0.026 [0.008, 0.044]* |  |
+
+<!-- /table -->
+
+**Table 3.** Drop in UAR under the smooth mask and its two halves, and the two tests with 95% intervals. An asterisk marks Holm-adjusted p < 0.05 over all twelve tests.
+
+*Each prediction held for one of the two models.* H1 held for wav2vec 2.0 but not clearly for HuBERT, where the two halves cost about the same. H2 held for HuBERT but not for wav2vec 2.0, where added noise changed nothing. Even for HuBERT, the noise accounts for 0.081 of a 0.282 gap between the corpora. Noise is therefore a partial explanation at best, and most of the gap remains open.
+
+*Pauses still matter.* Raising the pauses alone gives 42% to 83% of the whole drop in every model and corpus, although the loudness contour of speech is intact. A smooth energy mask is thus not a measure of how loudness varies in speech. It is not a pure side effect either, because the contrast between speech and pause is itself part of the loudness contour. The two halves also overlap: in seven of eight cases they add up to more than the drop of the whole mask.
+
+*The ranking once more.* With pauses left alone, flat speech can be compared with flat pitch (exploratory, Holm-corrected over eight comparisons). Pitch is then ahead for all four models on RAVDESS. On CREMA-D energy is ahead for wav2vec 2.0 and HuBERT, and the other two models show no difference. This agrees with the cue-specific parts in Table 2 on which models favour energy.
+
+### 3.3 Listeners do not rely on pitch more than models do
 
 ![Variance explained by pitch and loudness](../figures/fig3_listeners.png)
 
@@ -120,7 +150,7 @@ The metric is unweighted average recall (UAR, chance 0.167). Intervals are 95% p
 
 <!-- /table -->
 
-**Table 3.** Listener votes and model probabilities on the same 7,441 clips. Agreement is the correlation with listener votes, corrected for listener reliability.
+**Table 4.** Listener votes and model probabilities on the same 7,441 clips. Agreement is the correlation with listener votes, corrected for listener reliability.
 
 Loudness explains more of the listeners' votes than pitch does (R² 0.24 against 0.11). The encoders show the same ordering. On top of all other cues, pitch and loudness add about equally little for listeners (difference -0.002, 95% interval -0.009 to 0.008), while for every model loudness adds more. There is no sign that people lean on pitch where models lean on loudness.
 
@@ -128,7 +158,7 @@ Models also differ from listeners in a way that accuracy hides. They recover the
 
 These are associations, not interventions. The wav2vec 2.0 and HuBERT inputs are normalised to unit variance, so those models cannot see overall level at all, and yet loudness features still explain their output. Loudness travels with other properties of the voice.
 
-### 3.3 The same problem in text-audio fusion
+### 3.4 The same problem in text-audio fusion
 
 ![Modality importance and attention](../figures/fig4_fusion.png)
 
@@ -148,7 +178,7 @@ A cross-attention model (RoBERTa text features query WavLM audio features) was t
 
 <!-- /table -->
 
-**Table 4.** Drop in UAR when a modality is removed, with 95% intervals from resampling 264 dialogues.
+**Table 5.** Drop in UAR when a modality is removed, with 95% intervals from resampling 264 dialogues.
 
 *Removal method.* Replacing the audio with silence, as the first version did, makes audio look eight times as important as retraining without it (0.230 against 0.028). Text ranks above audio under every method, so the ordering is safe here but the magnitudes are not.
 
@@ -168,8 +198,9 @@ A cross-attention model (RoBERTa text features query WavLM audio features) was t
 ## 5. Limitations
 
 - **Frozen encoders.** The probes sit on frozen encoders, while the first version fine-tuned its model. A script for the same audit on fine-tuned encoders is included and tested, but it needs a GPU and its results are not reported here.
-- **No clean energy mask.** Side effects and cue effects need not add up independently. On CREMA-D the Hilbert mask brings encoders close to chance (0.21), which can compress the cue-specific part, while the smooth mask may include the effect of raised background noise. The two estimates are best read as a range.
-- **Two corpora disagree.** The corpus difference in Table 2 is reported, not explained.
+- **No clean energy mask.** Side effects and cue effects need not add up independently. On CREMA-D the Hilbert mask brings encoders close to chance (0.21), which can compress the cue-specific part, while the smooth mask also raises pauses and the noise in them (Section 3.2). The estimates are best read as a range.
+- **Two corpora disagree.** Background noise explains part of the difference for HuBERT and none for wav2vec 2.0. The corpora also differ in sentences, actors, recording and the share of pauses (33% of CREMA-D audio against 17%), none of which was isolated.
+- **Added noise is synthetic.** It matches the level and slope of CREMA-D pauses, not their full character.
 - **Listeners heard original audio only.** Study 2 is correlational for people. A causal comparison would need listeners to rate the masked clips.
 - **Acted speech.** RAVDESS and CREMA-D use fixed sentences spoken by actors. MELD is scripted television.
 - **Related work.** The literature search behind this report was brief and is not a systematic review.
