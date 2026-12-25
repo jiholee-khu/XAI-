@@ -49,7 +49,7 @@ A common way to explain a speech emotion model is to mask an acoustic cue, such 
 ## Limitations
 
 - The encoders are frozen. A fine-tuning script is included, but its results are not reported yet.
-- No energy mask is free of side effects, so the two energy estimates are best read as a range.
+- Neither energy mask is free of side effects, so the two energy estimates are best read as a range.
 - The two corpora disagree on finding 2, and this project does not explain why.
 - The listener analysis is correlational. Listeners heard only the original clips.
 
