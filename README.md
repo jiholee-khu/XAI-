@@ -4,6 +4,8 @@
 
 A common way to explain a speech emotion model is to mask an acoustic cue, such as pitch or loudness, and read the accuracy drop as "the model relied on this cue". But masking also damages the rest of the signal. This project pairs each mask with a control that applies the same processing and **leaves the cue in place**, then asks how much of the drop is left to explain.
 
+> **Takeaway:** an accuracy drop under masking is not evidence that a model used the cue until the same processing has been tested with the cue left in place.
+
 📄 **[Report (PDF)](report/report.pdf)** · [Markdown](report/report.md)
 
 ![Accuracy drop under energy and pitch masks, split into side effect and cue-specific part](figures/fig1_masking.png)
@@ -14,7 +16,7 @@ A common way to explain a speech emotion model is to mask an acoustic cue, such 
 
 1. **Most of the "energy" effect is a side effect.** With loudness restored, a Hilbert-envelope energy mask still causes 61% to 72% of its drop, across 2 corpora and 4 models. The pitch mask has almost no side effect.
 2. **Controls change the conclusion.** By total drops, energy beats pitch in 8 of 8 comparisons. With controls, energy is not reliably ahead for any model on RAVDESS. On CREMA-D it is ahead for two or four of the four models, depending on the control.
-3. **Noise is only part of the reason the corpora differ.** Relative to speech, CREMA-D is 13 dB noisier, and the smooth energy mask amplifies that noise. Two predictions were committed before the test, and each held for only one of two models.
+3. **Noise is only part of the reason the corpora differ.** Relative to speech, CREMA-D is 13 dB noisier, and the smooth energy mask amplifies that noise. Two predictions were [committed before the test](https://github.com/jiholee-khu/XAI-/commit/474479b), and each held for only one of two models.
 4. **Listeners do not rely on pitch where models rely on loudness.** Over 7,441 clips with about 10 listeners each, loudness explains more of the listeners' votes than pitch does (R² 0.24 against 0.11). The models show the same order.
 5. **Modality importance has the same flaw.** In a text-audio model, removing the audio costs 0.03 or 0.23 UAR depending only on how it is removed.
 
