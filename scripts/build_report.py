@@ -34,6 +34,13 @@ def study1():
     return md(["", "UAR", "Energy: total", "Energy: side effect", "Energy: cue", "Energy: smooth mask", "Pitch: total", "Pitch: side effect", "Pitch: cue"], rows)
 
 
+def study1_short():
+    S = pd.read_csv(R / "summary_study1.csv").set_index(["dataset", "model"])
+    return md(["", "UAR", "Energy mask: total drop", "of which side effect", "Energy: cue-specific", "Pitch: cue-specific"],
+              [[f"{dn}, {mn}", f2(s.uar), f3(s.energy_total), f"{s.side_effect_share:.0%}", f3(s.energy_cue), f3(s.pitch_cue)]
+               for d, dn in DATA.items() for m, mn in MODELS.items() for s in [S.loc[(d, m)]]])
+
+
 def verdict():
     G = pd.read_csv(R / "summary_energy_vs_pitch.csv")
     cell = lambda g: "{} / {} / {}".format(*(int(c.sum()) for c in (
@@ -63,7 +70,7 @@ def study3():
     return md(["How the modality is removed", "Audio importance", "Text importance"], [[n, v(a), v(t)] for n, a, t in ops])
 
 
-TABLES = {"study1": study1, "verdict": verdict, "study2": study2, "study3": study3}
+TABLES = {"study1": study1, "study1_short": study1_short, "verdict": verdict, "study2": study2, "study3": study3}
 for doc in (Path("README.md"), Path("report/report.md")):
     s = re.sub(r"(<!-- table:(\w+) -->\n).*?(<!-- /table -->)", lambda m: m[1] + "\n" + TABLES[m[2]]() + "\n\n" + m[3], doc.read_text(), flags=re.S)
     doc.write_text(s)
