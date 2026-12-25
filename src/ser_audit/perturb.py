@@ -22,6 +22,7 @@ in mask strength. `energy_smooth_gated` is the same mask with pauses kept quiet.
 from __future__ import annotations
 
 import warnings
+import zlib
 
 import numpy as np
 import parselmouth
@@ -129,6 +130,56 @@ CONDITIONS = {
 }
 
 
+# ---------------------------------------------------------------- background noise
+# The smooth energy mask flattens speech and also lifts pauses to the level of speech.
+# These conditions take the two apart, and add background noise to clean recordings.
+NOISE_FLOOR_DB = -22.0     # CREMA-D pauses relative to its speech level (RAVDESS: -35)
+NOISE_SLOPE_DB = -5.2      # CREMA-D pause spectrum, dB per octave
+
+
+def speech_weight(x: np.ndarray) -> np.ndarray:
+    """1 in speech, 0 in pauses, with short ramps. A pause sits near the clip's own noise floor."""
+    sos = butter(2, ENV_CUTOFF_HZ, fs=SR, output="sos")
+    db = 10 * np.log10(np.maximum(sosfiltfilt(sos, x**2), 1e-12))
+    level, floor = np.percentile(db, 95), np.percentile(db, 5)
+    threshold = min(max(floor + 6, level - 30), level - 15)
+    return np.clip(sosfiltfilt(sos, (db > threshold).astype(float)), 0, 1)
+
+
+def _smooth_at_speech_level(x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    w, s = speech_weight(x), energy_smooth(x)
+    return w, s * rms(x[w > 0.5]) / rms(s[w > 0.5])
+
+
+def pauses_raised(x: np.ndarray, sex: str = "M") -> np.ndarray:
+    """Speech untouched, pauses lifted as the smooth mask lifts them."""
+    w, s = _smooth_at_speech_level(x)
+    return w * x + (1 - w) * s
+
+
+def speech_flattened(x: np.ndarray, sex: str = "M") -> np.ndarray:
+    """Speech flattened by the smooth mask, pauses untouched."""
+    w, s = _smooth_at_speech_level(x)
+    return w * s + (1 - w) * x
+
+
+def noisy(x: np.ndarray, sex: str = "M") -> np.ndarray:
+    """Add steady noise with the level and spectral slope of CREMA-D pauses."""
+    rng = np.random.default_rng(zlib.crc32(np.asarray(x, np.float32).tobytes()))
+    f = np.maximum(np.fft.rfftfreq(len(x), 1 / SR), 60.0)
+    n = np.fft.irfft(np.fft.rfft(rng.standard_normal(len(x))) * 10 ** (NOISE_SLOPE_DB * np.log2(f / 60) / 20), len(x))
+    level = np.percentile(loudness_contour_db(x), 95) + NOISE_FLOOR_DB
+    return x + n * 10 ** (level / 20) / rms(n)
+
+
+NOISE_CONDITIONS = {
+    "pauses_raised": pauses_raised,
+    "speech_flattened": speech_flattened,
+    "noisy": noisy,
+    "noisy_energy_smooth": lambda x, sex="M": energy_smooth(noisy(x)),
+}
+
+
 def loudness_contour_db(x: np.ndarray, win: float = 0.032) -> np.ndarray:
     """Frame RMS in dB. Deliberately not the envelope that the masks divide by."""
     n = int(win * SR)
@@ -137,5 +188,5 @@ def loudness_contour_db(x: np.ndarray, win: float = 0.032) -> np.ndarray:
 
 
 def apply(name: str, x: np.ndarray, sex: str = "M") -> np.ndarray:
-    y = CONDITIONS[name](x, sex)
+    y = {**CONDITIONS, **NOISE_CONDITIONS}[name](x, sex)
     return np.clip(fit_length(np.asarray(y, dtype=np.float64), len(x)), -1.0, 1.0)

@@ -31,7 +31,7 @@ def loudness_sd(y, reference):
     return P.loudness_contour_db(y)[ref > ref.max() - 25].std()
 
 
-@pytest.mark.parametrize("name", list(P.CONDITIONS))
+@pytest.mark.parametrize("name", [*P.CONDITIONS, *P.NOISE_CONDITIONS])
 def test_length_and_range(name, speechlike):
     y = P.apply(name, speechlike)
     assert y.shape == speechlike.shape and np.isfinite(y).all() and np.abs(y).max() <= 1
@@ -62,3 +62,23 @@ def test_hilbert_control_restores_loudness(speechlike):
 def test_level_mask_equalises_level(speechlike):
     a, b = P.apply("energy_level", speechlike), P.apply("energy_level", 0.2 * speechlike)
     assert P.rms(a) == pytest.approx(P.rms(b), rel=1e-6)
+
+
+def pause_level(y, x):
+    """Level in the middle of the pause, relative to the loud part of speech in the same clip."""
+    c = P.loudness_contour_db(y)
+    return c[31:33].mean() - np.percentile(c, 95)
+
+
+def test_pause_and_speech_are_taken_apart(speechlike):
+    x = speechlike
+    raised, flat = P.apply("pauses_raised", x), P.apply("speech_flattened", x)
+    assert pause_level(x, x) < -40 and pause_level(raised, x) > -10 and pause_level(flat, x) < -40
+    assert loudness_sd(raised, x) == pytest.approx(loudness_sd(x, x), rel=0.1)
+    assert loudness_sd(flat, x) < 0.4 * loudness_sd(x, x)
+
+
+def test_added_noise_sits_at_the_intended_level(speechlike):
+    y = P.apply("noisy", speechlike)
+    assert pause_level(y, speechlike) == pytest.approx(P.NOISE_FLOOR_DB, abs=2)
+    assert np.array_equal(y, P.apply("noisy", speechlike))
